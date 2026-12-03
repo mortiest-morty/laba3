@@ -109,6 +109,7 @@ public class Main {
       home.show();
    }
 
+// ==== меню для задания 1.5 - Перезарядка пистолета
    void menu2(){
       System.out.print("Введите максимальное кол-во патронов для вашего пистолета: ");
       int MaxCartridges = readInt2(); 
@@ -138,11 +139,7 @@ public class Main {
                   catridges = readInt2();
                }
             }
-            if(catridges > gun.getMaxCartridges()){
-               gun.setCartridges(gun.getMaxCartridges());
-               System.out.println("Возвращено лишних патронов: " + (catridges - gun.getMaxCartridges()));
-            }
-            else gun.setCartridges(catridges);
+            gun.setCartridges(catridges);
          }
 
          if (choice == 2){
@@ -154,20 +151,16 @@ public class Main {
             }
          }
          if (choice == 3){
-            System.out.println(gun.getCartridges() + " - патронов в пистолете");
+            gun.howMuchCartridges();
          }
          if (choice == 4){
-            if (gun.getCartridges() > 0){
-               System.out.println( "Пистолет заряжен");
-            }
-            else System.out.println("Пистолет разряжен");
+            gun.IsGunLoaded();
          }
          if (choice == 5){
             System.out.println( gun.getMaxCartridges() + " макс. кол-во патронов в пистолете");
          }
          if (choice == 6){
-            System.out.println( "Пистолет разряжен");
-            gun.setCartridges(0);
+            gun.Discharging();
          }
       }
    }

@@ -1,5 +1,7 @@
 package lab3.main; 
 
+import static java.lang.Integer.parseInt;
+import static java.lang.Math.pow;
 import java.util.ArrayList;
 import java.util.Scanner;
 import lab3.Home.Home1;
@@ -207,17 +209,18 @@ public class Main {
     }
 
     int choice = 0;
-    while (choice != 6) {
-        System.out.println("\n^-^ ==== Меню ==== ^-^:");
-        System.out.println("1 - получить значение по позиции");
-        System.out.println("2 - заменить значение по позиции");
-        System.out.println("3 - показать список");
-        System.out.println("4 - узнать размер и пустоту");
-        System.out.println("5 - получить стандартный массив");
-        System.out.println("6 - вернуться");
-        choice = readIntInRange(1, 6);
+    while (choice != 7) {
+      System.out.println("\n^-^ ==== Меню ==== ^-^:");
+      System.out.println("1 - получить значение по позиции");
+      System.out.println("2 - заменить значение по позиции");
+      System.out.println("3 - показать список");
+      System.out.println("4 - узнать размер");
+      System.out.println("5 - узнать пустоту");
+      System.out.println("6 - получить стандартный массив");
+      System.out.println("7 - вернуться");
+      choice = readIntInRange(1, 7);
 
-        if (choice == 1) {
+      if (choice == 1) {
             System.out.print("Позиция: ");
             int pos = readInt2();
             try {
@@ -226,21 +229,26 @@ public class Main {
                 System.out.println("Ошибка: " + e.getMessage());
             }
         }
-        if (choice == 2) {
-            System.out.print("Позиция: ");
-            int pos = readInt2();
-            System.out.print("Новое значение: ");
-            int val = readInt2();
-            try {
-                list.set(pos, val);
-                System.out.println("Готово.");
-            } catch (IllegalArgumentException e) {
-                System.out.println("Ошибка: " + e.getMessage());
-            }
-        }
-        if (choice == 3) System.out.println("Список: " + list);
-        if (choice == 4) System.out.println("Размер: " + list.size() + ", пуст: " + list.isEmpty());
-        if (choice == 5) {
+      if (choice == 2) {
+         System.out.print("Позиция: ");
+         int pos = readInt2();
+         System.out.print("Новое значение: ");
+         int val = readInt2();
+         try {
+            list.set(pos, val);
+            System.out.println("Готово.");
+         } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+         }
+      }
+      if (choice == 3) System.out.println("Список: " + list);
+      if (choice == 4) System.out.println("Размер: " + list.size() + ", пуст: " + list.isEmpty());
+      if (choice == 5) {
+      if (list.isEmpty()) System.out.println("Список пуст");
+      else System.out.println("Список не пуст");
+      } 
+
+      if (choice == 6) {
             int[] arr = list.toArray();
             System.out.print("Массив: [");
             for (int i = 0; i < arr.length; i++) {
@@ -249,7 +257,7 @@ public class Main {
             }
             System.out.println("]");
         }
-      }
+   }
    }
 
    void menu4(){
@@ -294,7 +302,7 @@ public class Main {
          choice = readIntInRange(1, 8);
 
          if (choice == 1){
-            System.out.print("Введите кол-во патронов, чтобы зарядить пистолет: ");
+            System.out.print("Введите кол-во патронов, чтобы зарядить автомат: ");
             int catridges = readInt2();
             try {
                gun.setCartridges(catridges);
@@ -328,15 +336,11 @@ public class Main {
             }
             gun.shotPerNSecond(N);
          }
-         if (choice == 4) System.out.println(gun.getCartridges() + " - патронов в пистолете");
-         if (choice == 5){
-            if (gun.getCartridges() > 0) System.out.println( "Пистолет заряжен");
-            else System.out.println("Пистолет разряжен");
-         }
-         if (choice == 6) System.out.println( gun.getMaxCartridges() + " макс. кол-во патронов в пистолете");
+         if (choice == 4) gun.howMuchCartridges();
+         if (choice == 5) gun.IsGunLoaded();
+         if (choice == 6) System.out.println( gun.getMaxCartridges() + " макс. кол-во патронов в автомате");
          if (choice == 7){
-            System.out.println( "Пистолет разряжен");
-            gun.setCartridges(0);
+            gun.Discharging();
          }
       }
    }
@@ -390,11 +394,10 @@ public class Main {
    }
 
       void menu6() {
-      // Используем ArrayList, чтобы можно было добавлять стрелков в любой момент
       ArrayList<Shooter> shooters = new ArrayList<>();
       
       int choice = 0;
-      while (choice != 6) { // Изменили на 6, так как добавился пункт "Создать"
+      while (choice != 6) { 
          System.out.println("\n^-^ ==== Меню Стрелка ==== ^-^:");
          System.out.println("1 - Создать нового стрелка");
          System.out.println("2 - Выстрелить из всех по очереди");
@@ -441,7 +444,7 @@ public class Main {
          // Проверка, что стрелки вообще есть, чтобы не было ошибок
          if (choice > 1 && choice < 6 && shooters.isEmpty()) {
             System.out.println("Пока что ни одного стрелка нет :<");
-            continue; // Пропускаем остальной код и возвращаемся в меню
+            continue; 
          }
 
          if (choice == 2) {
@@ -577,57 +580,72 @@ public class Main {
       }
    }
 
-   // ============== Задание 7.3 ==============
-   void menu8() {
-      System.out.println("\n=== Возведение в степень ===");
-      System.out.print("Введите число x : ");
-      String xStr = this.scanner.nextLine().strip();
-      
-      System.out.print("Введите степень y : ");
-      String yStr = this.scanner.nextLine().strip();
+   public static double calculatePower(String xStr, String yStr) {
+    int x = parseInt(xStr);
+    int y = parseInt(yStr);
+    return pow(x, y);
+   }
 
-      try {
-         int x = Integer.parseInt(xStr);
-         int y = Integer.parseInt(yStr);
-         double result = Math.pow(x, y);
-         System.out.println("Результат: " + x + " ^ " + y + " = " + result);
-      } catch (NumberFormatException e) {
-         System.out.println("Ошибка! Введены не числа.");
-      }
+   void menu8() {
+   System.out.println("\n=== Возведение в степень ===");
+   System.out.print("Введите число x : ");
+   String xStr = this.scanner.nextLine().strip();
+      
+   System.out.print("Введите степень y : ");
+   String yStr = this.scanner.nextLine().strip();
+
+   try {
+      double result = calculatePower(xStr, yStr); // Вызываем наш метод
+      System.out.println("Результат: " + xStr + " ^ " + yStr + " = " + result);
+   } catch (NumberFormatException e) {
+      System.out.println("Ошибка! Введены не числа.");
+   }
    }
 
    void menuMain() {
-      int choice = 0;
-      while (choice != 9) {
-         System.out.println("\n================ Главная менюшка ================");
-         System.out.println("1 - Дом - задание 1.1");
-         System.out.println("2 - Пистолет - задание 1.5");
-         System.out.println("3 - Неизменяемый список - задание 2.1");
-         System.out.println("4 - Автомат - задание 3.4");
-         System.out.println("5 - Оружие - задание 4.1");
-         System.out.println("6 - Лучший стрелок - задание 5.8");
-         System.out.println("7 - Точки - задание 6.2");
-         System.out.println("8 - Возведение в степень - задание 7.3"); 
-         System.out.println("9 - Выйти из программы");
+   int choice = 0;
+   while (choice != 9) {
+      System.out.println("\n================ Главная менюшка ================");
+      System.out.println("1 - Дом - задание 1.1");
+      System.out.println("2 - Пистолет - задание 1.5");
+      System.out.println("3 - Неизменяемый список - задание 2.1");
+      System.out.println("4 - Автомат - задание 3.4");
+      System.out.println("5 - Оружие - задание 4.1");
+      System.out.println("6 - Лучший стрелок - задание 5.8");
+      System.out.println("7 - Точки - задание 6.2");
+      System.out.println("8 - Возведение в степень - задание 7.3"); 
+      System.out.println("9 - Выйти из программы");
          
-         choice = readIntInRange(1, 9); 
+      choice = readIntInRange(1, 9); 
 
-         if (choice == 1) menu1();
-         if (choice == 2) menu2();
-         if (choice == 3) menu3();
-         if (choice == 4) menu4();
-         if (choice == 5) menu5();
-         if (choice == 6) menu6();
-         if (choice == 7) menu7();
-         if (choice == 8) menu8(); 
-         if (choice == 9) {
-            System.out.println("Прога завершена *-*");
-            System.exit(0); 
-         }
+      if (choice == 1) menu1();
+      if (choice == 2) menu2();
+      if (choice == 3) menu3();
+      if (choice == 4) menu4();
+      if (choice == 5) menu5();
+      if (choice == 6) menu6();
+      if (choice == 7) menu7();
+      if (choice == 8) menu8(); 
+      if (choice == 9) {
+         System.out.println("Прога завершена *-*");
+         System.exit(0); 
       }
    }
+}
 
    public static void main(String args[]){
-      new Main().menuMain(); 
+    // Если передано ровно 2 аргумента (X и Y) — считаем степень
+      if (args.length == 2) {
+         try {
+            double result = calculatePower(args[0], args[1]);
+            System.out.println("Результат: " + args[0] + " ^ " + args[1] + " = " + result);
+         } catch (NumberFormatException e) {
+            System.out.println("Ошибка! Аргументы должны быть целыми числами.");
+         }
+      } 
+      // Если аргументов нет — запускаем обычное меню 
+      else {
+         new Main().menuMain();
+      }
    }
 }

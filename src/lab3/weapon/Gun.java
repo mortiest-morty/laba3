@@ -23,6 +23,11 @@ public class Gun {
       if (x < 0){
          throw new IllegalArgumentException("Кол-во патронов не может быть отрицательным!");
       }
+      if (x > this.maxCartridges) {
+         System.out.println("Возвращено лишних патронов: " + (x - this.maxCartridges));
+         x = this.maxCartridges;
+      }
+
       this.cartridges = x;
    }
 
@@ -32,6 +37,22 @@ public class Gun {
 
    public int getMaxCartridges() { 
       return this.maxCartridges;
+   }
+
+   public void howMuchCartridges() { 
+      System.out.println(this.cartridges + " - патронов в пистолете");
+   }
+
+   public void IsGunLoaded() { 
+      if (this.cartridges > 0){
+         System.out.println( "Пистолет заряжен");
+      }
+      else System.out.println("Пистолет разряжен");
+   }
+
+   public void Discharging() { 
+      this.cartridges = 0;
+      System.out.println( "Пистолет разряжен");
    }
 
    public String toString() {

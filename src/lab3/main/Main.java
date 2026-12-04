@@ -93,6 +93,7 @@ public class Main {
     return result;
 }
 
+// ==== Задание 1.1: Дом над землей ====
    void menu1() {
       System.out.print("Введите количество этажей: ");
       int floor = readInt2();
@@ -168,6 +169,7 @@ public class Main {
       }
    }
 
+// ==== Задание 2.1: Неизменяемый массив ====
    void menu3() {
     System.out.println("=== Создание списка ===");
     IntList list;
@@ -261,6 +263,7 @@ public class Main {
    }
    }
 
+// ==== Задание 3.4: Автомат ====
    void menu4(){
       System.out.println("^-^ === Меню создания автомата === ^-^:\n 1 - по умолчанию\n 2 - задать макс. числом патронов\n 3 - задать макс. числом патронов и скорострельностью ");
       int choice1 =readIntInRange(1, 3);
@@ -346,6 +349,7 @@ public class Main {
       }
    }
 
+// ==== Задание 4.1: Оружие ====   
    void menu5() {
       System.out.print("Введите начальное кол-во патронов для вашего пистолета: ");
       int ammo = readInt2(); 
@@ -388,6 +392,7 @@ public class Main {
       }
    }
 
+// ==== Задание 5.8: Лучший стрелок ====
       void menu6() {
       ArrayList<Shooter> shooters = new ArrayList<>();
       
@@ -513,6 +518,7 @@ public class Main {
       }
    }
 
+// ==== Задание 6.2: Сравнение точек ==== 
    void menu7(){
       ArrayList<Point> pointsArr = new ArrayList<>();
       int choice = 0;
@@ -581,6 +587,7 @@ public class Main {
     return pow(x, y);
    }
 
+// ==== Задание 7.3: Возведение в степень ====
    void menu8() {
    System.out.println("\n=== Возведение в степень ===");
    System.out.print("Введите число x : ");
@@ -597,7 +604,7 @@ public class Main {
    }
    }
 
-   // ============== Задание 8.2 ==============
+   // ==== Задание 8.2: Патроны наследникам ====
    void menu9() {
       System.out.print("Введите начальное кол-во патронов для вашего пистолета: ");
       int ammo = readInt2(); 

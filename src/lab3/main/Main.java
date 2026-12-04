@@ -9,6 +9,7 @@ import lab3.List.IntList;
 import lab3.Point.Point;
 import lab3.weapon.Gun;
 import lab3.weapon.Gun4;
+import lab3.weapon.Gun8;
 import lab3.weapon.MachineGun;
 import lab3.weapon.MachineGun4;
 import lab3.weapon.Weapon;
@@ -381,15 +382,9 @@ public class Main {
                shots--;
             }
          }
-         if (choice == 3) System.out.println(gun.ammo() + " - патронов в пистолете");
-         if (choice == 4){
-            if (gun.ammo() > 0) System.out.println("Пистолет заряжен");
-            else System.out.println("Пистолет разряжен");
-         }
-         if (choice == 5){
-            System.out.println("Пистолет разряжен");
-            gun.load(0); 
-         }
+         if (choice == 3) gun.howMuchCartridges();
+         if (choice == 4) gun.IsGunLoaded();
+         if (choice == 5) gun.Discharging();
       }
    }
 
@@ -602,6 +597,40 @@ public class Main {
    }
    }
 
+   // ============== Задание 8.2 ==============
+   void menu9() {
+      System.out.print("Введите начальное кол-во патронов для вашего пистолета: ");
+      int ammo = readInt2(); 
+
+      while (ammo < 0) {
+         System.out.print("Ошибка! Патронов не может быть отрицательное кол-во!\nВведите еще раз: ");
+         ammo = readInt2();
+      }
+
+      Gun8 gun = new Gun8(ammo);
+      int choice = 0;
+
+      while(choice != 5) { 
+         System.out.println("\n^-^ ==== Меню (Задание 8.2) ==== ^-^:");
+         System.out.println("1 - выстрелить из пистолета");
+         System.out.println("2 - узнать кол-во имеющихся патронов");
+         System.out.println("3 - узнать разряжен/заряжен пистолет");
+         System.out.println("4 - разрядить пистолет (напрямую)");
+         System.out.println("5 - вернуться в менюшку");
+         
+         choice = readIntInRange(1, 5);
+
+         if (choice == 1){
+            gun.shoot(); 
+         }
+         if (choice == 2) gun.howMuchCartridges();
+         if (choice == 3) gun.IsGunLoaded();
+         if (choice == 4){
+            gun.Discharging();
+         }
+      }
+   }
+
    void menuMain() {
    int choice = 0;
    while (choice != 9) {
@@ -614,9 +643,10 @@ public class Main {
       System.out.println("6 - Лучший стрелок - задание 5.8");
       System.out.println("7 - Точки - задание 6.2");
       System.out.println("8 - Возведение в степень - задание 7.3"); 
-      System.out.println("9 - Выйти из программы");
+      System.out.println("9 - Оружие - задание 8.2"); 
+      System.out.println("10 - Выйти из программы");
          
-      choice = readIntInRange(1, 9); 
+      choice = readIntInRange(1, 10); 
 
       if (choice == 1) menu1();
       if (choice == 2) menu2();
@@ -626,7 +656,8 @@ public class Main {
       if (choice == 6) menu6();
       if (choice == 7) menu7();
       if (choice == 8) menu8(); 
-      if (choice == 9) {
+      if (choice == 9) menu9(); 
+      if (choice == 10) {
          System.out.println("Прога завершена *-*");
          System.exit(0); 
       }

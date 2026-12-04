@@ -17,9 +17,6 @@ public abstract class Weapon8 {
         return ammo;
     }
 
-    public void discharge(){
-        this.ammo = 0;
-    }
 
     public boolean getAmmo() {
         if (ammo == 0) {
